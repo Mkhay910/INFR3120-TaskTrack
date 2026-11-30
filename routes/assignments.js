@@ -16,10 +16,16 @@ router.get('/', async (req, res) => {
     }
 });
 
-// CREATE: This will Display the new assignment form
+
+
+
+// CREATE: This will Ddsplay the new assignment form
 router.get('/new', (req, res) => {
     res.render('assignments/new', { title: 'Add Assignment' });
 });
+
+
+
 
 // CREATE: Save a new assignment
 router.post('/', async (req, res) => {
@@ -52,7 +58,7 @@ router.get('/:id/edit', async (req, res) => {
     }
 });
 
-// UPDATE: Save changes
+// UPDATE: This save changes
 router.post('/:id/edit', async (req, res) => {
    try {
         await Assignment.findByIdAndUpdate(req.params.id, {
