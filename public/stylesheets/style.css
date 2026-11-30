@@ -1,0 +1,96 @@
+
+/* Main TaskTrack website styling */
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #f5f7fb;
+    color: #202b3c;
+}
+
+.navbar {
+    background: #101c32;
+    padding: 18px 0;
+}
+
+.navbar-brand {
+    font-size: 25px;
+    letter-spacing: 1px;
+}
+
+.hero-section {
+    background: linear-gradient(120deg, #101c32, #244c78);
+    color: white;
+    padding: 65px 0;
+}
+
+.hero-label {
+    color: #8cc8ff;
+    letter-spacing: 3px;
+    font-size: 12px;
+    font-weight: bold;
+}
+
+.hero-section p {
+    color: #d5dfed;
+    max-width: 570px;
+}
+
+.dashboard-preview {
+    background: white;
+    color: #202b3c;
+    border-radius: 15px;
+    padding: 28px;
+    box-shadow: 0 15px 40px rgba(0,0,0,.2);
+}
+
+.preview-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 17px 0;
+    border-bottom: 1px solid #e8edf3;
+    gap: 10px;
+}
+
+.feature-card {
+    background: white;
+    padding: 30px;
+    height: 100%;
+    border-radius: 12px;
+    border: 1px solid #e8edf3;
+    transition: transform .2s;
+}
+
+.feature-card:hover {
+    transform: translateY(-5px);
+}
+
+.feature-card h4 {
+    color: #24558a;
+    margin-bottom: 15px;
+}
+
+.feature-card p {
+    color: #697586;
+    line-height: 1.7;
+}
+
+footer {
+    background: #101c32;
+    color: white;
+}
+
+@media (max-width: 768px) {
+    .hero-section {
+        padding: 35px 0;
+    }
+
+    .display-3 {
+        font-size: 2.5rem;
+    }
+
+    .preview-item {
+        font-size: 13px;
+    }
+}
