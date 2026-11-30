@@ -2,7 +2,7 @@
 
 ## 1. Project Introduction
 
-For my INFR3120 Assignment 3 project, I developed a web application called **TaskTrack**. The main purpose of this application is to help students keep track of their assignments, course work, and upcoming deadlines in one organized location.
+For my INFR3120 Assignment 3 project, I developed a web application called TaskTrack. The main purpose of this application is to help students keep track of their assignments, course work, and upcoming deadlines in one organized location.
 
 In my opinion, one of the biggest challenges students face is keeping track of multiple assignments from different courses while making sure everything is completed and submitted on time. I wanted to create something simple and useful that could help students manage their academic responsibilities without having to rely on multiple documents, notes, or reminders.
 
@@ -55,7 +55,7 @@ TaskTrack connects to MongoDB Atlas using Mongoose. This allows assignment infor
 
 ## 4. Technologies Used
 
-The following technologies were used during development:
+Some of the technolgies i used are:
 
 | Technology | Purpose |
 |---|---|
