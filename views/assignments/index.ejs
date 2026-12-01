@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -9,11 +8,18 @@
     <link rel="stylesheet" href="/stylesheets/style.css">
 </head>
 <body>
+
 <header class="navbar navbar-dark bg-dark px-4">
     <a class="navbar-brand fw-bold" href="/">TaskTrack</a>
     <nav>
         <a class="text-white me-3" href="/">Home</a>
-        <a class="text-white" href="/assignments">Assignments</a>
+        <a class="text-white me-3" href="/assignments">Assignments</a>
+        <% if (currentUser) { %>
+            <span class="text-white me-2">Welcome, <%= currentUser.displayName %></span>
+            <a class="btn btn-outline-light btn-sm" href="/auth/logout">Logout</a>
+        <% } else { %>
+            <a class="text-white" href="/auth/google">Login</a>
+        <% } %>
     </nav>
 </header>
 
@@ -23,14 +29,21 @@
             <h1>My Assignments</h1>
             <p class="text-muted">Organize your coursework and deadlines.</p>
         </div>
-        <a href="/assignments/new" class="btn btn-primary">+ Add Assignment</a>
+
+        <% if (currentUser) { %>
+            <a href="/assignments/new" class="btn btn-primary">+ Add Assignment</a>
+        <% } else { %>
+            <p class="text-muted">Sign in to create, edit or delete assignments.</p>
+        <% } %>
     </div>
 
     <% if (assignments.length === 0) { %>
         <div class="card p-5 text-center">
             <h4>No assignments yet</h4>
-            <p>Start by adding your first assignment.</p>
-            <a href="/assignments/new" class="btn btn-primary">Add Assignment</a>
+            <% if (currentUser) { %>
+                <p>Start by adding your first assignment.</p>
+                <a href="/assignments/new" class="btn btn-primary">Add Assignment</a>
+            <% } %>
         </div>
     <% } else { %>
         <div class="table-responsive">
@@ -41,7 +54,9 @@
                         <th>Course</th>
                         <th>Due Date</th>
                         <th>Status</th>
-                        <th>Actions</th>
+                        <% if (currentUser) { %>
+                            <th>Actions</th>
+                        <% } %>
                     </tr>
                 </thead>
                 <tbody>
@@ -54,17 +69,20 @@
                             <td><%= item.course %></td>
                             <td><%= new Date(item.dueDate).toLocaleDateString() %></td>
                             <td><span class="badge bg-primary"><%= item.status %></span></td>
-                            <td>
-                                <a href="/assignments/<%= item._id %>/edit"
-                                   class="btn btn-sm btn-outline-primary">Edit</a>
 
-                                <form action="/assignments/<%= item._id %>/delete"
-                                      method="POST" class="d-inline"
-                                      onsubmit="return confirm('Are you sure you want to delete this assignment?');">
-                                    <button class="btn btn-sm btn-outline-danger"
-                                            type="submit">Delete</button>
-                                </form>
-                            </td>
+                            <% if (currentUser) { %>
+                                <td>
+                                    <a href="/assignments/<%= item._id %>/edit"
+                                       class="btn btn-sm btn-outline-primary">Edit</a>
+
+                                    <form action="/assignments/<%= item._id %>/delete"
+                                          method="POST" class="d-inline"
+                                          onsubmit="return confirm('Are you sure you want to delete this assignment?');">
+                                        <button class="btn btn-sm btn-outline-danger"
+                                                type="submit">Delete</button>
+                                    </form>
+                                </td>
+                            <% } %>
                         </tr>
                     <% }) %>
                 </tbody>
@@ -76,6 +94,6 @@
 <footer class="bg-dark text-white text-center py-3">
     TaskTrack &copy; 2026 | Stay organized. Stay ahead.
 </footer>
+
 </body>
 </html>
-
