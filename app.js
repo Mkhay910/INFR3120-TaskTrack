@@ -9,6 +9,7 @@ const passport = require('./config/passport');
 const indexRouter = require('./routes/index');
 const assignmentsRouter = require('./routes/assignments');
 const authRouter = require('./routes/auth');
+const apiAssignmentsRouter = require('./routes/api/assignments');
 
 const app = express();
 
@@ -57,6 +58,17 @@ app.use((req, res, next) => {
 app.use('/', indexRouter);
 app.use('/auth', authRouter);
 app.use('/assignments', assignmentsRouter);
+app.use('/api/assignments', apiAssignmentsRouter);
+
+
+// Serve the Angular dashboard
+const angularPath = path.join(__dirname, 'frontend/dist/frontend/browser');
+
+app.use('/dashboard', express.static(angularPath));
+
+app.get('/dashboard/*', (req, res) => {
+    res.sendFile(path.join(angularPath, 'index.html'));
+});
 
 // 404 handler
 app.use((req, res) => {

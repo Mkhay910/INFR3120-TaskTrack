@@ -3,7 +3,8 @@
   "version": "0.0.0",
   "private": true,
   "scripts": {
-    "start": "node ./bin/www"
+    "start": "node ./bin/www",
+    "build": "npm --prefix frontend install && npm --prefix frontend run build -- --base-href /dashboard/"
   },
   "dependencies": {
     "bcryptjs": "^3.0.3",
