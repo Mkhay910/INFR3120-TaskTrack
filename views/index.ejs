@@ -38,9 +38,15 @@
                     with TaskTrack.
                 </p>
 
-                <a href="/assignments" class="btn btn-primary btn-lg mt-3">
-                    View My Assignments →
-                </a>
+                <% if (currentUser) { %>
+                    <a href="/assignments" class="btn btn-primary btn-lg mt-3">
+                        View My Assignments →
+                    </a>
+                <% } else { %>
+                    <a href="/auth/login" class="btn btn-primary btn-lg mt-3">
+                        Login to Get Started
+                    </a>
+                <% } %>
 
                 <% if (currentUser) { %>
                     <a href="/assignments/new" class="btn btn-outline-light btn-lg mt-3 ms-2">
