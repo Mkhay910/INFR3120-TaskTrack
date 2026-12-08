@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, ChangeDetectorRef } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { HttpClient } from '@angular/common/http';
@@ -25,7 +25,7 @@ export class App implements OnInit {
     status: 'Pending'
   };
 
-  constructor(private http: HttpClient) {}
+  constructor(private http: HttpClient, private cdr: ChangeDetectorRef) {}
 
   ngOnInit() {
     this.loadAssignments();
@@ -37,12 +37,14 @@ export class App implements OnInit {
       next: data => {
         this.assignments = data;
         this.loading = false;
+        this.cdr.markForCheck();
       },
       error: err => {
         this.error = err.status === 401
           ? 'Please log in to view your assignments.'
           : 'Unable to load assignments. Please try again.';
         this.loading = false;
+        this.cdr.markForCheck();
       }
     });
   }
@@ -65,6 +67,7 @@ export class App implements OnInit {
       },
       error: err => {
         this.error = err.error?.message || 'Unable to save assignment.';
+        this.cdr.markForCheck();
       }
     });
   }
@@ -89,7 +92,10 @@ export class App implements OnInit {
         this.message = 'Assignment deleted successfully.';
         this.loadAssignments();
       },
-      error: () => this.error = 'Unable to delete assignment.'
+      error: () => {
+        this.error = 'Unable to delete assignment.';
+        this.cdr.markForCheck();
+      }
     });
   }
 
