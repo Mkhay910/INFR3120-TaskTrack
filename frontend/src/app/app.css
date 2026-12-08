@@ -1,0 +1,103 @@
+:host {
+  display: block;
+  min-height: 100vh;
+  background: #f4f6fb;
+  color: #202b3c;
+  font-family: Arial, sans-serif;
+}
+
+* { box-sizing: border-box; }
+
+.dashboard { min-height: 100vh; }
+
+.header {
+  background: #172b4d;
+  color: white;
+  padding: 22px 8%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.header h1 { margin: 0; font-size: 28px; }
+.header p { margin: 5px 0 0; color: #d5deed; }
+.header a { color: white; text-decoration: none; }
+
+main { max-width: 1050px; margin: 35px auto; padding: 0 20px; }
+.welcome { margin-bottom: 25px; }
+.welcome h2 { margin-bottom: 8px; font-size: 27px; }
+
+.stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 18px;
+  margin-bottom: 25px;
+}
+
+.stat, .panel {
+  background: white;
+  padding: 22px;
+  border-radius: 10px;
+  box-shadow: 0 2px 10px #172b4d10;
+}
+
+.stat span { display: block; color: #68758a; }
+.stat strong { display: block; font-size: 30px; margin-top: 8px; }
+
+.panel { margin-bottom: 24px; }
+.panel h2 { margin-top: 0; }
+
+form { display: grid; gap: 10px; }
+input, textarea, select {
+  width: 100%;
+  padding: 11px;
+  border: 1px solid #d4dbe5;
+  border-radius: 6px;
+  font: inherit;
+  margin-bottom: 8px;
+}
+
+textarea { min-height: 80px; resize: vertical; }
+
+button {
+  background: #2458a6;
+  color: white;
+  border: 0;
+  padding: 10px 16px;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.secondary { background: #68758a; }
+.danger { background: #bd3545; }
+
+.actions { display: flex; gap: 8px; flex-wrap: wrap; }
+
+.assignment {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+  border-top: 1px solid #e5e9f0;
+  padding: 18px 0;
+}
+
+.assignment h3 { margin: 0 0 8px; }
+.assignment p { color: #68758a; margin: 5px 0; }
+
+.status {
+  display: inline-block;
+  background: #e8eef8;
+  color: #2458a6;
+  padding: 5px 10px;
+  border-radius: 20px;
+  font-size: 13px;
+}
+
+.success { color: #16834b; }
+.error { color: #bd3545; }
+
+@media (max-width: 650px) {
+  .stats { grid-template-columns: 1fr; }
+  .assignment { align-items: flex-start; flex-direction: column; }
+}
