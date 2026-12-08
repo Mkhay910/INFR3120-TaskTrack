@@ -33,7 +33,7 @@ export class App implements OnInit {
 
   loadAssignments() {
     this.loading = true;
-    this.http.get<any[]>('/api/assignments').subscribe({
+    this.http.get<any[]>('/api/assignments', { withCredentials: true }).subscribe({
       next: data => {
         this.assignments = data;
         this.loading = false;
@@ -52,8 +52,8 @@ export class App implements OnInit {
     this.message = '';
 
     const request = this.editingId
-      ? this.http.put('/api/assignments/' + this.editingId, this.form)
-      : this.http.post('/api/assignments', this.form);
+      ? this.http.put('/api/assignments/' + this.editingId, this.form, { withCredentials: true })
+      : this.http.post('/api/assignments', this.form, { withCredentials: true });
 
     request.subscribe({
       next: () => {
@@ -84,7 +84,7 @@ export class App implements OnInit {
   deleteAssignment(id: string) {
     if (!confirm('Are you sure you want to delete this assignment?')) return;
 
-    this.http.delete('/api/assignments/' + id).subscribe({
+    this.http.delete('/api/assignments/' + id, { withCredentials: true }).subscribe({
       next: () => {
         this.message = 'Assignment deleted successfully.';
         this.loadAssignments();
