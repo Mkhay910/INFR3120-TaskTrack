@@ -1,7 +1,6 @@
-
 const mongoose = require('mongoose');
 
-// This is structure of each assignment
+// Each assignment belongs to the user who created it.
 const assignmentSchema = new mongoose.Schema({
     title: {
         type: String,
@@ -23,9 +22,12 @@ const assignmentSchema = new mongoose.Schema({
         type: String,
         enum: ['Pending', 'In Progress', 'Completed'],
         default: 'Pending'
+    },
+    user: {
+        type: mongoose.Schema.Types.ObjectId,
+        ref: 'User',
+        required: true
     }
 }, { timestamps: true });
 
-// this will export the Assignment model i believe 
 module.exports = mongoose.model('Assignment', assignmentSchema);
-
