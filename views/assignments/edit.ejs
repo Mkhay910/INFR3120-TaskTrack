@@ -10,8 +10,11 @@
 </head>
 <body>
 <header class="navbar navbar-dark bg-dark px-4">
-    <a class="navbar-brand fw-bold" href="/">TaskTrack</a>
-    <a class="text-white" href="/assignments">Assignments</a>
+    <span class="navbar-brand fw-bold">TaskTrack</span>
+    <nav>
+        <span class="text-white me-2">Welcome, <%= currentUser.displayName %></span>
+        <a class="btn btn-outline-light btn-sm" href="/auth/logout">Logout</a>
+    </nav>
 </header>
 
 <main class="container py-5">

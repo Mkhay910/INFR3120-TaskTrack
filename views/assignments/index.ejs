@@ -10,15 +10,13 @@
 <body>
 
 <header class="navbar navbar-dark bg-dark px-4">
-    <a class="navbar-brand fw-bold" href="/">TaskTrack</a>
+    <span class="navbar-brand fw-bold">TaskTrack</span>
     <nav>
-        <a class="text-white me-3" href="/">Home</a>
-        <a class="text-white me-3" href="/assignments">Assignments</a>
         <% if (currentUser) { %>
             <span class="text-white me-2">Welcome, <%= currentUser.displayName %></span>
             <a class="btn btn-outline-light btn-sm" href="/auth/logout">Logout</a>
         <% } else { %>
-            <a class="text-white" href="/auth/google">Login</a>
+            <a class="btn btn-outline-light btn-sm" href="/auth/login">Login</a>
         <% } %>
     </nav>
 </header>
