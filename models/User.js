@@ -4,7 +4,7 @@ const userSchema = new mongoose.Schema({
     provider: {
         type: String,
         required: true,
-        enum: ['google', 'github']
+        enum: ['google', 'github', 'local']
     },
     providerId: {
         type: String,
@@ -17,6 +17,10 @@ const userSchema = new mongoose.Schema({
     email: {
         type: String,
         default: ''
+    },
+    password: {
+        type: String,
+        select: false
     }
 }, { timestamps: true });
 
